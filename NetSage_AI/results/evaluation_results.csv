@@ -1,0 +1,31 @@
+case_id,diagnosis_source,expected_fault,predicted_fault,confidence,correct,next_command,severity
+C001,Gemini,VLAN 10 missing or port assigned to wrong VLAN,VLAN 10 is missing from the switch database or switch interfaces connected to PC-A/PC-B are assigned to the wrong VLAN.,0.9,YES,show vlan brief,High
+C002,Gemini,Required VLAN is not allowed on trunk,The required VLAN is not allowed on the trunk interface connecting SW1 to R1.,0.95,YES,show interfaces trunk,High
+C003,Gemini,Router-on-a-stick subinterface is down or incorrectly configured,Router-on-a-stick subinterface responsible for Inter-VLAN routing is down or misconfigured with incorrect VLAN encapsulation/IP addressing.,0.9,YES,show running-config interface GigabitEthernet0/0,High
+C004,Gemini,Link between switches is operating as an access port instead of trunk,The inter-switch link between SW1 and SW2 is configured as an access port instead of a trunk port.,0.95,YES,show interface switchport,High
+C005,Gemini,PC default gateway is incorrect or router interface is in a different subnet,Incorrect default gateway IP configured on the PC or subnet mismatch with the router interface,0.9,YES,ipconfig /all,High
+C006,Gemini,Incorrect default gateway configured on PC,Incorrect default gateway IP address configured on the client PC.,0.95,YES,ipconfig /all,High
+C007,Gemini,Gateway address configured on hosts does not match router LAN interface,Mismatch between default gateway IP address configured on hosts and the router LAN interface IP address,0.95,YES,ipconfig /all,Medium
+C008,Gemini,Return-path gateway or routing configuration is incorrect,Missing or misconfigured default gateway or return route on the target server or return-path device.,0.9,YES,show ip route,High
+C009,Gemini,DHCP pool is unavailable or DHCP server is unreachable,DHCP pool exhaustion or DHCP server unreachability,0.9,YES,show ip dhcp pool,High
+C010,Gemini,"DHCP pool has incorrect network, mask, or gateway settings","Incorrect network parameters (subnet mask, network address, or default gateway) configured in the DHCP pool options.",0.92,YES,show ip dhcp pool,High
+C011,Gemini,DHCP relay/helper configuration is missing for VLAN 20,Missing DHCP relay (ip helper-address) configuration on the VLAN 20 gateway interface.,0.95,YES,show running-config interface vlan 20,High
+C012,Gemini,DHCP address pool is exhausted,DHCP address pool exhaustion,0.95,YES,show ip dhcp pool,Medium
+C013,Gemini,DNS server address is missing or incorrect on the client,The client PC is configured with a missing or incorrect DNS server IP address.,0.95,YES,ipconfig /all,Medium
+C014,Gemini,Required DNS record is missing or incorrect,Missing or incorrect DNS A record for the affected internal hostname on the DNS server.,0.9,YES,nslookup <internal-hostname> <dns-server-ip>,Medium
+C015,Gemini,Configured DNS server is unreachable or incorrect,Configured DNS server is unreachable or incorrect on the client device.,0.95,YES,ipconfig /all,High
+C016,Gemini,Route to the remote network is missing,Missing route to the destination remote subnet in the routing table of R1.,0.95,YES,show ip route,High
+C017,Gemini,Routing information is missing or incorrect on one router,Missing or incorrect route entry for the destination network on router R1.,0.9,YES,traceroute <remote_network_ip>,High
+C018,Gemini,Return route to source network is missing,Missing return route to the source network on router R2,0.95,YES,show ip route,High
+C019,Gemini,Static route points to an invalid next hop or interface,"The configured static route points to an invalid or unreachable next-hop IP address or a down/invalid egress interface, preventing it from being installed in the routing table.",0.95,YES,show ip interface brief,High
+C020,Gemini,Routing protocol configuration or participating interfaces do not match,Routing protocol configuration mismatch or non-matching participating interfaces between R1 and R2.,0.85,YES,show running-config | section router,High
+C021,Fallback Rule Engine,ACL rule is denying the required traffic,ACL rule is denying the required traffic,0.8,YES,show access-lists,High
+C022,Fallback Rule Engine,Guest isolation ACL is missing or incorrectly ordered,Guest isolation ACL is missing or incorrectly ordered,0.8,YES,show access-lists,Critical
+C023,Fallback Rule Engine,ACL permits ICMP but denies the application protocol/port,ACL permits ICMP but denies the application protocol/port,0.8,YES,show access-lists,High
+C024,Fallback Rule Engine,ACL is applied to the wrong interface or direction,ACL is applied to the wrong interface or direction,0.8,YES,show access-lists,High
+C025,Fallback Rule Engine,NAT configuration or inside/outside interface assignment is incorrect,NAT configuration or inside/outside interface assignment is incorrect,0.8,YES,show ip nat translations; show ip nat statistics,High
+C026,Fallback Rule Engine,NAT rule does not match all required inside addresses,NAT rule does not match all required inside addresses,0.8,YES,show ip nat translations; show ip nat statistics,High
+C027,Fallback Rule Engine,NAT rule is missing or inside/outside interfaces are incorrectly assigned,NAT rule is missing or inside/outside interfaces are incorrectly assigned,0.8,YES,show ip nat translations; show ip nat statistics,High
+C028,Fallback Rule Engine,Wireless network is not correctly connected to the DHCP/VLAN network,Wireless network is not correctly connected to the DHCP/VLAN network,0.8,YES,show running-config,High
+C029,Fallback Rule Engine,Wireless VLAN mapping or access policy is incorrect,Wireless VLAN mapping or access policy is incorrect,0.8,YES,show running-config,High
+C030,Fallback Rule Engine,Guest isolation/security policy is missing or incorrectly configured,Guest isolation/security policy is missing or incorrectly configured,0.8,YES,show running-config,Critical

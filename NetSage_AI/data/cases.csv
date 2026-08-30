@@ -1,0 +1,31 @@
+case_id,issue_type,symptom,topology_note,show_outputs,expected_fault,osi_layer,concept,severity
+C001,VLAN,PC in VLAN 10 cannot communicate with another PC in VLAN 10,PC-A → SW1 → PC-B,show vlan brief; show interfaces status,VLAN 10 missing or port assigned to wrong VLAN,Layer 2,VLAN,High
+C002,VLAN,PC receives an IP but cannot reach devices in another VLAN,PC → SW1 → R1 → Server,show interfaces trunk; show vlan brief,Required VLAN is not allowed on trunk,Layer 2,VLAN,High
+C003,VLAN,Inter-VLAN communication fails although both VLANs are active,PC → SW1 → Router,show interfaces trunk; show ip interface brief,Router-on-a-stick subinterface is down or incorrectly configured,Layer 3,VLAN,High
+C004,VLAN,Only one VLAN works across two switches,PC → SW1 → SW2 → Server,show interfaces trunk,Link between switches is operating as an access port instead of trunk,Layer 2,VLAN,High
+C005,Gateway,PC has an IP address but cannot ping its default gateway,PC → Switch → Router,ipconfig; show ip interface brief,PC default gateway is incorrect or router interface is in a different subnet,Layer 3,Default Gateway,High
+C006,Gateway,PC can communicate locally but cannot reach remote networks,PC → Switch → Router,ipconfig; show ip route,Incorrect default gateway configured on PC,Layer 3,Default Gateway,High
+C007,Gateway,Two PCs in the same LAN have connectivity problems after gateway change,PCs → Switch → Router,ipconfig; show ip interface brief,Gateway address configured on hosts does not match router LAN interface,Layer 3,Default Gateway,Medium
+C008,Gateway,PC can ping gateway but server response never returns,PC → Router → Server,show ip route; show ip interface brief,Return-path gateway or routing configuration is incorrect,Layer 3,Default Gateway,High
+C009,DHCP,PC receives an APIPA address instead of a DHCP address,PC → Switch → DHCP Server,ipconfig; show ip dhcp pool,DHCP pool is unavailable or DHCP server is unreachable,Layer 7,DHCP,High
+C010,DHCP,PC receives an IP but receives the wrong network parameters,PC → Switch → DHCP Server,ipconfig; show ip dhcp binding,"DHCP pool has incorrect network, mask, or gateway settings",Layer 7,DHCP,High
+C011,DHCP,DHCP works in VLAN 10 but not in VLAN 20,PC → SW1 → Router → DHCP Server,show run interface; show ip dhcp pool,DHCP relay/helper configuration is missing for VLAN 20,Layer 3,DHCP,High
+C012,DHCP,Only a few clients can obtain DHCP addresses,Multiple PCs → Switch → DHCP Server,show ip dhcp pool; show ip dhcp binding,DHCP address pool is exhausted,Layer 7,DHCP,Medium
+C013,DNS,PC can ping a server by IP but cannot access it by hostname,PC → Router → DNS/Server,ipconfig; nslookup server.example,DNS server address is missing or incorrect on the client,Layer 7,DNS,Medium
+C014,DNS,Some hostnames resolve while one internal hostname does not,PC → DNS Server → Server,nslookup; show run,Required DNS record is missing or incorrect,Layer 7,DNS,Medium
+C015,DNS,Internet connectivity by IP works but website names fail,PC → Router → DNS → Internet,nslookup; ipconfig,Configured DNS server is unreachable or incorrect,Layer 7,DNS,High
+C016,Routing,PC can reach its gateway but cannot reach a remote subnet,PC → R1 → R2 → Server,show ip route,Route to the remote network is missing,Layer 3,Routing,High
+C017,Routing,Remote network is reachable from one router but not the other,R1 → R2 → R3,show ip route; show ip protocols,Routing information is missing or incorrect on one router,Layer 3,Routing,High
+C018,Routing,Packets reach the remote router but do not return to the source network,PC → R1 → R2 → Server,show ip route,Return route to source network is missing,Layer 3,Routing,High
+C019,Routing,A configured static route is not appearing in the routing table,Router → Remote Network,show ip route; show run,Static route points to an invalid next hop or interface,Layer 3,Routing,High
+C020,Routing,Dynamic routing adjacency is not forming between routers,R1 ↔ R2,show ip protocols; show ip interface brief,Routing protocol configuration or participating interfaces do not match,Layer 3,Routing,High
+C021,ACL,PC can reach gateway but cannot reach a permitted server,PC → Router → Server,show access-lists; show run,ACL rule is denying the required traffic,Layer 3/4,ACL,High
+C022,ACL,Guest network can access an internal server that should be blocked,Guest VLAN → Router → Internal Server,show access-lists; show run,Guest isolation ACL is missing or incorrectly ordered,Layer 3/4,ACL,Critical
+C023,ACL,Ping works but application traffic is blocked,PC → Router → Server,show access-lists,ACL permits ICMP but denies the application protocol/port,Layer 4,ACL,High
+C024,ACL,An ACL appears correct but traffic is still denied,PC → Router → Server,show access-lists; show run interface,ACL is applied to the wrong interface or direction,Layer 3/4,ACL,High
+C025,NAT,Inside PC can reach gateway but cannot reach external network,LAN → Router → External Network,show ip nat translations; show run,NAT configuration or inside/outside interface assignment is incorrect,Layer 3,NAT,High
+C026,NAT,Some internal hosts reach the external network while others do not,LAN → Router → External Network,show ip nat translations; show access-lists,NAT rule does not match all required inside addresses,Layer 3,NAT,High
+C027,NAT,NAT translations are not being created,LAN → Router → External Network,show ip nat statistics; show run,NAT rule is missing or inside/outside interfaces are incorrectly assigned,Layer 3,NAT,High
+C028,Wireless,Wireless client connects to Wi-Fi but cannot obtain an IP address,Laptop → Access Point → DHCP,ipconfig; show ip dhcp binding,Wireless network is not correctly connected to the DHCP/VLAN network,Layer 2/3,Wireless,High
+C029,Wireless,Wireless client receives an IP but cannot access internal resources,Laptop → AP → Switch → Router,ipconfig; show vlan brief; show access-lists,Wireless VLAN mapping or access policy is incorrect,Layer 2/3,Wireless,High
+C030,Wireless,Guest Wi-Fi can access internal network resources,Guest Laptop → AP → Router → Internal Server,show vlan brief; show access-lists,Guest isolation/security policy is missing or incorrectly configured,Layer 3/4,Wireless,Critical
